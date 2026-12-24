@@ -1,0 +1,67 @@
+# The PyPI package: the same file as in this folder, with a command of its own.
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "social-media-export"
+version = "1.0.0"
+description = "小红书、抖音、快手、B站、微博、知乎按关键词批量导出内容和评论，存成 CSV，不用登录；MediaCrawler 停更后的替代，也支持公众号、TikTok、YouTube、X、Reddit。Export posts and comments by keyword from 15 platforms to CSV, no login."
+dynamic = ["readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DataXAPI (Aurevant LLC)", email = "support@dataxapi.com" }]
+keywords = ["MediaCrawler", "小红书采集", "抖音评论导出", "微博评论导出", "B站评论导出", "知乎回答导出", "关键词采集", "数据导出", "xiaohongshu", "douyin", "bilibili", "weibo", "tiktok", "reddit", "comments", "csv", "social media", "dataxapi"]
+requires-python = ">=3.9"
+# Standard library only.
+dependencies = []
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Chinese (Simplified)",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+social-media-export = "social_media_export:main"
+
+[project.urls]
+Homepage = "https://dataxapi.com/zh/?ref=pypi-social-media-export"
+Documentation = "https://dataxapi.com/zh/apis/?ref=pypi-social-media-export"
+Source = "https://github.com/data-x-api/social-media-export"
+Issues = "https://github.com/data-x-api/social-media-export/issues"
+Pricing = "https://dataxapi.com/zh/pricing/?ref=pypi-social-media-export"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["LICENSE", "README.md", "export.py"]
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"export.py" = "social_media_export/__init__.py"
+
+# The page on PyPI is the README, with links that work from there. Prices outside code go into code: PyPI sets what
+# stands between two dollar signs as a formula.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(#([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/social-media-export#\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|mailto:)([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/social-media-export/blob/main/\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\b(ref|button)=gh-social-media-export'
+replacement = '\1=pypi-social-media-export'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?ms)(\$\d(?:[\d.,]*\d)?)(?=[^`\n]*(?:`[^`\n]*`[^`\n]*)*$)(?=(?:(?!```).)*(?:```(?:(?!```).)*```(?:(?!```).)*)*\Z)'
+replacement = '`\1`'
