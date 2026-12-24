@@ -11,12 +11,12 @@
 装了 [uv](https://docs.astral.sh/uv/) 的不用下载代码：
 
 ```bash
-uvx social-media-export search xiaohongshu 露营桌 --comments 1                                # 只报价，不取，不用 Key
+uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search xiaohongshu 露营桌 --comments 1                                # 只报价，不取，不用 Key
 export DATAXAPI_API_KEY=dx_...                                                               # https://dataxapi.com/zh/signin/?button=gh-social-media-export
-uvx social-media-export search xiaohongshu 露营桌 --comments 1 --budget 0.45 --out xhs --yes  # 真取：20 篇笔记，每篇带一页评论
+uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search xiaohongshu 露营桌 --comments 1 --budget 0.45 --out xhs --yes  # 真取：20 篇笔记，每篇带一页评论
 ```
 
-也可以 `pipx install social-media-export`；或者只下载 [export.py](export.py) 一个文件，把命令里的 `uvx social-media-export` 换成 `python3 export.py`，Python 3.9 以上（Windows 用 `py export.py`）。
+也可以 `pipx install https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz`；或者只下载 [export.py](export.py) 一个文件，把命令里的 `uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export` 换成 `python3 export.py`，Python 3.9 以上（Windows 用 `py export.py`）。
 
 2026-12-25 真跑的一次（中间省略）：
 
@@ -40,7 +40,7 @@ xhs-评论.csv：161 条
 
 ## 能导出什么
 
-| 想要的 | 命令（前面加 `uvx social-media-export`） | 支持的平台 |
+| 想要的 | 命令（前面加 `uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export`） | 支持的平台 |
 |---|---|---|
 | 按关键词搜内容，连评论一起 | `search weibo 露营 考研 --pages 3 --comments 1` | 小红书、抖音、快手、B 站、微博、知乎、TikTok、YouTube、X、Reddit；公众号、视频号、Threads、LinkedIn、Pinterest 只有内容 |
 | 一条内容的全部评论 | `comments douyin 视频链接 --pages 50` | 小红书、抖音、快手、B 站、微博、知乎回答、视频号、TikTok、YouTube、X、Reddit、Instagram、Facebook |
@@ -135,8 +135,8 @@ YouTube 字幕用上面的 `transcripts`；抖音、小红书、B 站、快手�
 One command searches a platform for a keyword and saves the posts, and the comments under each, as two CSV files. The columns are the same on every platform: Xiaohongshu (RedNote), Douyin, Kuaishou, Bilibili, Weibo, Zhihu, WeChat Official Accounts, WeChat Channels, TikTok, YouTube, X, Reddit, Threads, LinkedIn and Pinterest. `--comments` adds the comments in the same run on Xiaohongshu, Douyin, Kuaishou, Bilibili, Weibo, Zhihu, TikTok, YouTube, X and Reddit. No login, no cookies, no proxies, no browser: one Python file, standard library only. It is also a replacement for MediaCrawler, whose author ended the project and removed its code in December 2026.
 
 ```bash
-uvx social-media-export search tiktok "camping table" --comments 1          # the price, nothing is called
-uvx social-media-export search tiktok "camping table" --comments 1 --yes    # 30 videos and 382 comments cost $0.062 on 2026-12-25
+uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search tiktok "camping table" --comments 1          # the price, nothing is called
+uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search tiktok "camping table" --comments 1 --yes    # 30 videos and 382 comments cost $0.062 on 2026-12-25
 ```
 
 Prices are read from the live catalog before every run, `--budget` caps what a run may spend ($1 if you do not say), and the same command goes on after a break without paying for a page twice. Needs a [DataXAPI key](https://dataxapi.com/signin/?button=gh-social-media-export) in `DATAXAPI_API_KEY`: $0.10 of free trial credit, no card. The screen output and the column names are in Chinese.
