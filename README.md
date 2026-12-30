@@ -11,36 +11,38 @@
 装了 [uv](https://docs.astral.sh/uv/) 的不用下载代码：
 
 ```bash
-uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search xiaohongshu 露营桌 --comments 1                                # 只报价，不取，不用 Key
-export DATAXAPI_API_KEY=dx_...                                                               # https://dataxapi.com/zh/signin/?button=gh-social-media-export
-uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search xiaohongshu 露营桌 --comments 1 --budget 0.45 --out xhs --yes  # 真取：20 篇笔记，每篇带一页评论
+uvx social-media-export search douyin 露营桌 --comments 1                               # 只报价，不取，不用 Key
+export DATAXAPI_API_KEY=dx_...                                                          # https://dataxapi.com/zh/signin/?button=gh-social-media-export
+uvx social-media-export search douyin 露营桌 --comments 1 --budget 0.06 --out dy --yes  # 真取：一页视频，每条带一页评论，试用金够跑
 ```
 
-也可以 `pipx install https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz`；或者只下载 [export.py](export.py) 一个文件，把命令里的 `uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export` 换成 `python3 export.py`，Python 3.9 以上（Windows 用 `py export.py`）。
+换平台只改一个词。小红书是 `search xiaohongshu 露营桌`：一页 20 篇 $0.02，加上 `--comments 1` 给每篇带一页评论，一共 $0.42。
 
-2026-12-25 真跑的一次（中间省略）：
+也可以 `pipx install social-media-export`；或者只下载 [export.py](export.py) 一个文件，把命令里的 `uvx social-media-export` 换成 `python3 export.py`，Python 3.9 以上（Windows 用 `py export.py`）。
+
+2026-12-30 真跑的一次（中间省略）：
 
 ```text
-小红书笔记搜索 1 次 × $0.02，小红书笔记评论 20 次 × $0.02
-大约 $0.42，最多 $0.42；预算 $0.45，到了就停。实际扣多少，跑完列出来。
-露营桌 第 1 页：20 条
+抖音视频搜索 1 次 × $0.02，抖音视频评论 约 8 次 × $0.002
+大约 $0.036，最多 $0.06；预算 $0.06，到了就停。实际扣多少，跑完列出来。
+露营桌 第 1 页：7 条
 ……
-xhs-内容.csv：20 条
-xhs-评论.csv：161 条
-这次扣费 $0.42
+dy-内容.csv：7 条
+dy-评论.csv：87 条
+这次扣费 $0.034
 ```
 
-`xhs-内容.csv` 按评论数排的前几行：
+`dy-内容.csv` 按收藏数排的前三行（表里还有编号、链接、作者、分享数）：
 
-| 标题 | 赞 | 评论 | 收藏 | 发布时间 |
+| 内容 | 赞 | 评论 | 收藏 | 发布时间 |
 |---|---:|---:|---:|---|
-| 迪卡侬露营桌到了 | 424 | 97 | 208 | 2026-04-09 |
-| 我这是雪峰上瘾症状初期表现了吧 | 105 | 82 | 54 | 2026-05-11 |
-| 这是转为轻量化打造的：鱼头桌 | 358 | 51 | 200 | 2026-06-19 |
+| 一秒展开就可以用的户外小桌子 | 1491 | 152 | 939 | 2024-10-10 |
+| 步林露营-全新设计的露营桌，自动升降快捷方便！ | 1163 | 108 | 573 | 2024-03-01 |
+| 来了姊妹们出发去新疆的日子越来越近了，开始慢慢收拾起来 | 1688 | 522 | 394 | 2026-06-25 |
 
 ## 能导出什么
 
-| 想要的 | 命令（前面加 `uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export`） | 支持的平台 |
+| 想要的 | 命令（前面加 `uvx social-media-export`） | 支持的平台 |
 |---|---|---|
 | 按关键词搜内容，连评论一起 | `search weibo 露营 考研 --pages 3 --comments 1` | 小红书、抖音、快手、B 站、微博、知乎、TikTok、YouTube、X、Reddit；公众号、视频号、Threads、LinkedIn、Pinterest 只有内容 |
 | 一条内容的全部评论 | `comments douyin 视频链接 --pages 50` | 小红书、抖音、快手、B 站、微博、知乎回答、视频号、TikTok、YouTube、X、Reddit、Instagram、Facebook |
@@ -114,7 +116,7 @@ CSV 用 Excel 双击就能打开。
 
 ### 能让 AI 替我跑吗？
 
-能。把这句话发给 Claude Code、Codex 或 WorkBuddy：“读 https://github.com/data-x-api/social-media-export 的说明，把小红书和抖音上搜‘露营桌’的前 3 页内容和评论导出来。先报价，我同意了再加 `--yes`。”
+能。把这句话发给 Claude Code、Codex 或 WorkBuddy：“读 https://github.com/data-x-api/social-media-export 的说明，把抖音上搜‘露营桌’的第一页视频和评论导出来。先报价，我同意了再加 `--yes`。”
 
 ### 要每天自动盯，不是导一次？
 
@@ -135,8 +137,8 @@ YouTube 字幕用上面的 `transcripts`；抖音、小红书、B 站、快手�
 One command searches a platform for a keyword and saves the posts, and the comments under each, as two CSV files. The columns are the same on every platform: Xiaohongshu (RedNote), Douyin, Kuaishou, Bilibili, Weibo, Zhihu, WeChat Official Accounts, WeChat Channels, TikTok, YouTube, X, Reddit, Threads, LinkedIn and Pinterest. `--comments` adds the comments in the same run on Xiaohongshu, Douyin, Kuaishou, Bilibili, Weibo, Zhihu, TikTok, YouTube, X and Reddit. No login, no cookies, no proxies, no browser: one Python file, standard library only. It is also a replacement for MediaCrawler, whose author ended the project and removed its code in December 2026.
 
 ```bash
-uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search tiktok "camping table" --comments 1          # the price, nothing is called
-uvx --from https://github.com/data-x-api/social-media-export/archive/refs/heads/main.tar.gz social-media-export search tiktok "camping table" --comments 1 --yes    # 30 videos and 382 comments cost $0.062 on 2026-12-25
+uvx social-media-export search tiktok "camping table" --comments 1          # the price, nothing is called
+uvx social-media-export search tiktok "camping table" --comments 1 --yes    # 30 videos and 382 comments cost $0.062 on 2026-12-25
 ```
 
 Prices are read from the live catalog before every run, `--budget` caps what a run may spend ($1 if you do not say), and the same command goes on after a break without paying for a page twice. Needs a [DataXAPI key](https://dataxapi.com/signin/?button=gh-social-media-export) in `DATAXAPI_API_KEY`: $0.10 of free trial credit, no card. The screen output and the column names are in Chinese.
