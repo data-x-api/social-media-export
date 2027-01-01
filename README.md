@@ -104,6 +104,16 @@ MediaCrawler 的作者在 2026 年 12 月宣布永久停止维护，仓库已归
 
 CSV 用 Excel 双击就能打开。
 
+### 小红书笔记和一级评论怎么对上？
+
+想找出哪些露营桌笔记下有人问尺寸，先查价。下面只读公开价目，不取笔记。确认预算后设置 `DATAXAPI_API_KEY`，在命令末尾加 `--yes` 才取数。
+
+```sh
+uvx social-media-export@1.0.0 search xiaohongshu 露营桌 --pages 1 --comments 1 --budget 0.42 --out desk
+```
+
+搜一页笔记，每篇不同的笔记再取一页一级评论。2026-12-25 这次实测花了 $0.42，得到 20 篇笔记和 161 行评论。用 `desk-内容.csv` 的「编号」对应 `desk-评论.csv` 的「内容编号」，按「内容编号 + 评论编号」去重。内容表的「评论」是计数。找尺寸问题时，筛评论表的「评论」正文，跳过空白。「回复数」只计数量，这两张表不含楼中楼正文。
+
 ## 常见问题
 
 ### 会不会封我的号？
@@ -142,3 +152,13 @@ uvx social-media-export search tiktok "camping table" --comments 1 --yes    # 30
 ```
 
 Prices are read from the live catalog before every run, `--budget` caps what a run may spend ($1 if you do not say), and the same command goes on after a break without paying for a page twice. Needs a [DataXAPI key](https://dataxapi.com/signin/?button=gh-social-media-export) in `DATAXAPI_API_KEY`: $0.10 of free trial credit, no card. The screen output and the column names are in Chinese.
+
+### Match Xiaohongshu posts to top-level comments
+
+To find which posts drew questions about camping table dimensions, check the price first. This command reads the public price list without fetching posts. Once you accept the budget, set `DATAXAPI_API_KEY` and append `--yes` to fetch one search page and one page of top-level comments per distinct post.
+
+```sh
+uvx social-media-export@1.0.0 search xiaohongshu "露营桌" --pages 1 --comments 1 --budget 0.42 --out desk
+```
+
+Our December 25, 2026 run returned 20 posts and 161 comment rows for $0.42. Match `编号` in `desk-内容.csv` to `内容编号` in `desk-评论.csv`. Deduplicate by `内容编号` + `评论编号`. The posts file uses `评论` for the count. Search the nonblank `评论` text in the comments file for questions. `回复数` counts replies. Their text is outside this export.
