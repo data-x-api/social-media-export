@@ -27,6 +27,7 @@ import csv
 import json
 import os
 import re
+import shlex
 import sys
 import threading
 import time
@@ -481,6 +482,18 @@ def main() -> None:
         print(f"{len(job.problems)} 处没取到，用同一条命令再跑会重试：", *job.problems[:5], *(["……"] if len(job.problems) > 5 else []), sep="\n  ")
     if job.over or job.problems:
         sys.exit(1)
+    if kind == "posts" and platform == "wechat" and items:
+        index, page_price = Path(f"{out}-内容.csv"), price(main_one)
+        for account_id in targets:
+            if not re.fullmatch(r"gh_[a-zA-Z0-9_]+", account_id):
+                continue
+            articles = [item for group in job.pages.values() for page in group
+                        if page["what"] == account_id and page["endpoint"] == main_one for item in page["items"]]
+            if not articles or any(not row.get("id") or not row.get("published_at") for row in articles):
+                continue
+            path = shlex.quote(str(index.resolve())) if os.name != "nt" else '"' + str(index.resolve()) + '"'
+            print(f"下次只取新增文章目录：uvx social-media-monitor@1.1.1 only-new --from-export {path} {account_id} --yes")
+            print(f"一个号每天查一次，每次一页，30 天约 ${30 * page_price}。没有新文章也查一页 ${page_price}，多翻一页另计 ${page_price}。")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "social-media-export"
-version = "1.0.0"
+version = "1.0.1"
 description = "小红书、抖音、快手、B站、微博、知乎按关键词批量导出内容和评论，存成 CSV，不用登录；MediaCrawler 停更后的替代，也支持公众号、TikTok、YouTube、X、Reddit。Export posts and comments by keyword from 15 platforms to CSV, no login."
 dynamic = ["readme"]
 license = "MIT"
